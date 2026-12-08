@@ -7,6 +7,8 @@ service that derives mechanical properties from a tensile test.
 It is a learning project built to work through the problems a materials data platform has to solve. The values in
 the seed data are typical handbook figures for demonstration. They are not design data.
 
+![An editor viewing AISI 304: properties, a temperature curve, equivalent designations and the change history](docs/screenshot.png)
+
 ```mermaid
 flowchart LR
     Browser["React + TypeScript<br/>web/"] -->|REST, bearer token| API["Node.js + Fastify<br/>api/"]
@@ -79,9 +81,49 @@ token signed by a different issuer and a token without a role are all refused.
 | `POST /api/materials/:key/equivalents` | editor | Link an equivalent designation |
 | `POST /api/materials/:key/tensile-test` | editor | Analyse a CSV curve and save the result; needs `If-Match` |
 
+## Data model
+
+One ArangoDB database with three collections.
+
+`materials` holds one document per designation. Properties and curves are embedded, because they are read and
+written together:
+
+```json
+{
+  "_key": "aisi-304",
+  "designation": "AISI 304",
+  "standard": "AISI",
+  "name": "Austenitic stainless steel, annealed",
+  "category": "Stainless steel",
+  "properties": {
+    "density": { "value": 8000, "unit": "kg/m³", "source": "handbook" },
+    "yield_strength": { "value": 215, "unit": "MPa", "source": "handbook" }
+  },
+  "curves": {
+    "youngs_modulus": { "x": "Temperature", "xUnit": "°C", "unit": "GPa", "points": [[20, 193], [100, 189]] }
+  }
+}
+```
+
+`equivalent_to` is an edge collection with one edge per known equivalence. The edge key is the two material keys in
+sorted order, so the same pair cannot be linked twice in either direction.
+
+`changes` holds one record per property edit: the material, the property, the old and new value, who made the edit
+and when.
+
+Indexes: `materials.category`, `materials.properties.density.value` (sparse) and `changes.(material, at)`.
+
+The equivalents query walks the edges in both directions, breadth first, and reports how far away each result is:
+
+```aql
+FOR v, e, p IN 1..3 ANY @material equivalent_to
+  OPTIONS { order: "bfs", uniqueVertices: "global" }
+  RETURN { designation: v.designation, standard: v.standard, hops: LENGTH(p.edges) }
+```
+
 ## Design notes
 
-**Why a document and graph database.** A material is naturally one document: its properties and curves are read
+**Why ArangoDB: a document and graph database.** A material is naturally one document: its properties and curves are read
 and written together. Equivalence between designations is naturally a graph: it is many-to-many, it is recorded
 piece by piece, and the useful question ("what else is this the same as?") is a traversal. ArangoDB stores both
 in one database and queries both with AQL.
