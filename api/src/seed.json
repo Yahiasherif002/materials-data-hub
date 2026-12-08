@@ -1,0 +1,119 @@
+{
+  "materials": [
+    {
+      "_key": "aisi-304",
+      "designation": "AISI 304",
+      "standard": "AISI",
+      "name": "Austenitic stainless steel, annealed",
+      "category": "Stainless steel",
+      "values": {
+        "density": 8000,
+        "youngs_modulus": 193,
+        "poissons_ratio": 0.29,
+        "yield_strength": 215,
+        "ultimate_tensile_strength": 505,
+        "thermal_conductivity": 16.2
+      },
+      "curves": {
+        "youngs_modulus": [[20, 193], [100, 189], [200, 183], [300, 176], [400, 169], [500, 160], [600, 151]]
+      }
+    },
+    { "_key": "en-1.4301", "designation": "1.4301 (X5CrNi18-10)", "standard": "EN", "name": "Austenitic stainless steel", "category": "Stainless steel" },
+    { "_key": "jis-sus304", "designation": "SUS304", "standard": "JIS", "name": "Austenitic stainless steel", "category": "Stainless steel" },
+    { "_key": "uns-s30400", "designation": "S30400", "standard": "UNS", "name": "Austenitic stainless steel", "category": "Stainless steel" },
+    {
+      "_key": "aisi-316l",
+      "designation": "AISI 316L",
+      "standard": "AISI",
+      "name": "Low-carbon molybdenum stainless steel, annealed",
+      "category": "Stainless steel",
+      "values": { "density": 8000, "youngs_modulus": 193, "yield_strength": 170, "ultimate_tensile_strength": 485, "thermal_conductivity": 16.3 }
+    },
+    { "_key": "en-1.4404", "designation": "1.4404 (X2CrNiMo17-12-2)", "standard": "EN", "name": "Low-carbon molybdenum stainless steel", "category": "Stainless steel" },
+    { "_key": "jis-sus316l", "designation": "SUS316L", "standard": "JIS", "name": "Low-carbon molybdenum stainless steel", "category": "Stainless steel" },
+    {
+      "_key": "aa-6061-t6",
+      "designation": "AA 6061-T6",
+      "standard": "AA",
+      "name": "Aluminium-magnesium-silicon alloy, T6 temper",
+      "category": "Aluminium alloy",
+      "values": {
+        "density": 2700,
+        "youngs_modulus": 68.9,
+        "poissons_ratio": 0.33,
+        "yield_strength": 276,
+        "ultimate_tensile_strength": 310,
+        "thermal_conductivity": 167
+      }
+    },
+    { "_key": "en-aw-6061", "designation": "EN AW-6061 (AlMg1SiCu)", "standard": "EN", "name": "Aluminium-magnesium-silicon alloy", "category": "Aluminium alloy" },
+    { "_key": "uns-a96061", "designation": "A96061", "standard": "UNS", "name": "Aluminium-magnesium-silicon alloy", "category": "Aluminium alloy" },
+    {
+      "_key": "astm-ti-6al-4v",
+      "designation": "Ti-6Al-4V (Grade 5)",
+      "standard": "ASTM",
+      "name": "Alpha-beta titanium alloy, annealed",
+      "category": "Titanium alloy",
+      "values": {
+        "density": 4430,
+        "youngs_modulus": 113.8,
+        "poissons_ratio": 0.342,
+        "yield_strength": 880,
+        "ultimate_tensile_strength": 950,
+        "thermal_conductivity": 6.7
+      }
+    },
+    { "_key": "uns-r56400", "designation": "R56400", "standard": "UNS", "name": "Alpha-beta titanium alloy", "category": "Titanium alloy" },
+    { "_key": "din-3.7165", "designation": "3.7165", "standard": "DIN", "name": "Alpha-beta titanium alloy", "category": "Titanium alloy" },
+    {
+      "_key": "aisi-1045",
+      "designation": "AISI 1045",
+      "standard": "AISI",
+      "name": "Medium-carbon steel, as rolled",
+      "category": "Carbon steel",
+      "values": {
+        "density": 7850,
+        "youngs_modulus": 200,
+        "poissons_ratio": 0.29,
+        "yield_strength": 310,
+        "ultimate_tensile_strength": 565,
+        "thermal_conductivity": 49.8
+      }
+    },
+    { "_key": "en-c45", "designation": "C45 (1.0503)", "standard": "EN", "name": "Medium-carbon steel", "category": "Carbon steel" },
+    { "_key": "jis-s45c", "designation": "S45C", "standard": "JIS", "name": "Medium-carbon steel", "category": "Carbon steel" },
+    {
+      "_key": "en-s355jr",
+      "designation": "S355JR (1.0045)",
+      "standard": "EN",
+      "name": "Structural steel",
+      "category": "Carbon steel",
+      "values": { "density": 7850, "youngs_modulus": 210, "poissons_ratio": 0.3, "yield_strength": 355, "ultimate_tensile_strength": 510 }
+    },
+    {
+      "_key": "uns-c11000",
+      "designation": "C11000 (Cu-ETP)",
+      "standard": "UNS",
+      "name": "Electrolytic tough pitch copper, annealed",
+      "category": "Copper",
+      "values": { "density": 8940, "youngs_modulus": 117, "yield_strength": 69, "ultimate_tensile_strength": 220, "thermal_conductivity": 391 }
+    },
+    { "_key": "en-cw004a", "designation": "CW004A (Cu-ETP)", "standard": "EN", "name": "Electrolytic tough pitch copper", "category": "Copper" },
+    { "_key": "jis-c1100", "designation": "C1100", "standard": "JIS", "name": "Electrolytic tough pitch copper", "category": "Copper" }
+  ],
+  "equivalents": [
+    ["aisi-304", "en-1.4301"],
+    ["en-1.4301", "jis-sus304"],
+    ["aisi-304", "uns-s30400"],
+    ["aisi-316l", "en-1.4404"],
+    ["en-1.4404", "jis-sus316l"],
+    ["aa-6061-t6", "en-aw-6061"],
+    ["aa-6061-t6", "uns-a96061"],
+    ["astm-ti-6al-4v", "uns-r56400"],
+    ["astm-ti-6al-4v", "din-3.7165"],
+    ["aisi-1045", "en-c45"],
+    ["en-c45", "jis-s45c"],
+    ["uns-c11000", "en-cw004a"],
+    ["en-cw004a", "jis-c1100"]
+  ]
+}

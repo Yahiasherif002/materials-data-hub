@@ -1,0 +1,22 @@
+{
+  "name": "materials-data-hub-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --env-file=.env.development --watch src/server.ts --seed",
+    "start": "node src/server.ts",
+    "dev:issuer": "node src/dev-issuer.ts",
+    "test": "node --env-file=.env.development --test src/app.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "arangojs": "^10.7.0",
+    "fastify": "^5.12.8",
+    "jose": "^6.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}

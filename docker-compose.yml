@@ -1,0 +1,12 @@
+services:
+  arangodb:
+    image: arangodb:3.12
+    environment:
+      ARANGO_ROOT_PASSWORD: ${ARANGO_PASSWORD:-materials-dev}
+    ports:
+      - "127.0.0.1:8529:8529"
+    volumes:
+      - arango-data:/var/lib/arangodb3
+
+volumes:
+  arango-data:
